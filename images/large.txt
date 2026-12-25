@@ -1,0 +1,53 @@
+Отметок: 500006, замеров: 5
+Сценарий | среднее, мс | p95, мс | максимум, мс | SQL | байт
+Токен | 14,6 | 15,9 | 15,9 | 1 | 160
+Журнал | 131 | 168 | 168 | 3 | 18214
+
+Время отметки
+Limit  (cost=0.42..1.37 rows=20 width=20) (actual time=0.017..0.025 rows=20 loops=1)
+  Buffers: shared hit=4
+  ->  Index Scan Backward using attendance_time on attendance  (cost=0.42..23733.26 rows=500006 width=20) (actual time=0.016..0.022 rows=20 loops=1)
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=32
+Planning Time: 0.163 ms
+Execution Time: 0.038 ms
+
+Статус и время
+Limit  (cost=0.42..38.29 rows=20 width=20) (actual time=0.022..0.039 rows=20 loops=1)
+  Buffers: shared hit=13
+  ->  Index Scan Backward using attendance_status_time on attendance  (cost=0.42..95.10 rows=50 width=20) (actual time=0.021..0.037 rows=20 loops=1)
+        Index Cond: ((status)::text = 'absent'::text)
+        Buffers: shared hit=13
+Planning Time: 0.076 ms
+Execution Time: 0.049 ms
+
+Студент и время
+Limit  (cost=0.42..2.14 rows=20 width=20) (actual time=0.008..0.011 rows=20 loops=1)
+  Buffers: shared hit=4
+  ->  Index Scan Backward using attendance_time on attendance  (cost=0.42..21433.54 rows=248870 width=20) (actual time=0.008..0.010 rows=20 loops=1)
+        Index Cond: (student_id = 1)
+        Buffers: shared hit=4
+Planning Time: 0.061 ms
+Execution Time: 0.019 ms
+
+Группа и время
+Limit  (cost=0.42..1.42 rows=20 width=20) (actual time=0.010..0.015 rows=20 loops=1)
+  Buffers: shared hit=4
+  ->  Index Scan Backward using attendance_time on attendance  (cost=0.42..24983.28 rows=500006 width=20) (actual time=0.010..0.013 rows=20 loops=1)
+        Filter: (group_id = 1)
+        Buffers: shared hit=4
+Planning Time: 0.061 ms
+Execution Time: 0.024 ms
+
+Занятия преподавателя
+Limit  (cost=0.42..1.51 rows=20 width=12) (actual time=0.076..0.080 rows=20 loops=1)
+  Buffers: shared hit=1 read=3
+  ->  Index Only Scan Backward using lessons_teacher_time on lessons  (cost=0.42..13589.74 rows=249997 width=12) (actual time=0.076..0.079 rows=20 loops=1)
+        Index Cond: (teacher_id = 1)
+        Heap Fetches: 20
+        Buffers: shared hit=1 read=3
+Planning:
+  Buffers: shared hit=73
+Planning Time: 0.234 ms
+Execution Time: 0.092 ms

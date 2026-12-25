@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Учёт посещаемости</title>
+<style>body{width:min(92%,1100px);margin:auto;font:20px/1.5 system-ui;background:#f5f8fc;color:#15364b}section{min-height:88vh;padding:5vh 0;break-after:page}h1,h2{color:#116c74}img{display:block;max-width:100%;max-height:70vh;border:1px solid #ccdae1}a{color:#116c74}</style>
+<section><h1>Учёт посещаемости студентов</h1><p>Лабораторная №16. Литвинцев Ефим, ИТД-31. Вариант 10.</p><img src="../images/architecture.png" alt="Схема"></section>
+<section><h2>Проверка служб</h2><img src="../images/smoke.png" alt="Вывод smoke"></section>
+<section><h2>Преподаватель меняет отметку</h2><img src="../images/client.png" alt="Журнал преподавателя"></section>
+<section><h2>Студент видит свою отметку и резюме</h2><img src="../images/search-ai.png" alt="Поиск и резюме"></section>
+<section><h2>Отказ Redis</h2><p>Отметка сохраняется, а задание на отчёт возвращает 503.</p><img src="../images/fault.png" alt="Проверка без Redis"></section>
+<section><h2>Оптимизация</h2><p>Размер ответа журнала сократился с 36 168 990 до 18 121 байта. Проверка токена занимает один SQL-запрос вместо двух.</p><img src="../images/after.png" alt="Замеры после оптимизации"></section>
+<section><h2>Результаты тестов</h2><img src="../images/tests.png" alt="Вывод run-all"><p><a href="../docs/demo.md">План защиты</a></p></section>
+

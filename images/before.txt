@@ -1,0 +1,83 @@
+Отметок: 100006, замеров: 5
+Сценарий | среднее, мс | p95, мс | максимум, мс | SQL | байт
+Токен | 80,4 | 131 | 131 | 2 | 160
+Журнал | 443 | 459 | 459 | 3 | 36168990
+
+Время отметки
+Limit  (cost=4397.18..4397.23 rows=20 width=20) (actual time=18.123..18.125 rows=20 loops=1)
+  Buffers: shared hit=742
+  ->  Sort  (cost=4397.18..4647.20 rows=100006 width=20) (actual time=18.122..18.123 rows=20 loops=1)
+        Sort Key: marked_at DESC, lesson_id DESC, student_id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=742
+        ->  Seq Scan on attendance  (cost=0.00..1736.06 rows=100006 width=20) (actual time=0.005..6.345 rows=100006 loops=1)
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=24
+Planning Time: 0.097 ms
+Execution Time: 18.139 ms
+
+Статус и время
+Limit  (cost=1986.24..1986.27 rows=10 width=20) (actual time=4.891..4.893 rows=9 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=1986.24..1986.27 rows=10 width=20) (actual time=4.891..4.892 rows=9 loops=1)
+        Sort Key: marked_at DESC, lesson_id DESC, student_id DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=736
+        ->  Seq Scan on attendance  (cost=0.00..1986.08 rows=10 width=20) (actual time=0.005..4.878 rows=9 loops=1)
+              Filter: ((status)::text = 'absent'::text)
+              Rows Removed by Filter: 99997
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=11
+Planning Time: 0.080 ms
+Execution Time: 4.904 ms
+
+Студент и время
+Limit  (cost=3263.21..3263.26 rows=20 width=20) (actual time=9.737..9.739 rows=20 loops=1)
+  Buffers: shared hit=777
+  ->  Sort  (cost=3263.21..3389.06 rows=50340 width=20) (actual time=9.737..9.738 rows=20 loops=1)
+        Sort Key: marked_at DESC, lesson_id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=777
+        ->  Bitmap Heap Scan on attendance  (cost=558.43..1923.68 rows=50340 width=20) (actual time=0.701..4.365 rows=50002 loops=1)
+              Recheck Cond: (student_id = 1)
+              Heap Blocks: exact=736
+              Buffers: shared hit=777
+              ->  Bitmap Index Scan on attendance_student_id  (cost=0.00..545.84 rows=50340 width=0) (actual time=0.640..0.640 rows=50002 loops=1)
+                    Index Cond: (student_id = 1)
+                    Buffers: shared hit=41
+Planning Time: 0.066 ms
+Execution Time: 9.756 ms
+
+Группа и время
+Limit  (cost=4647.12..4647.17 rows=20 width=20) (actual time=19.724..19.726 rows=20 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=4647.12..4897.13 rows=100003 width=20) (actual time=19.723..19.724 rows=20 loops=1)
+        Sort Key: marked_at DESC, lesson_id DESC, student_id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=736
+        ->  Seq Scan on attendance  (cost=0.00..1986.08 rows=100003 width=20) (actual time=0.005..7.844 rows=100003 loops=1)
+              Filter: (group_id = 1)
+              Rows Removed by Filter: 3
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.059 ms
+Execution Time: 19.738 ms
+
+Занятия преподавателя
+Limit  (cost=2323.68..2323.73 rows=20 width=12) (actual time=8.853..8.855 rows=20 loops=1)
+  Buffers: shared hit=368
+  ->  Sort  (cost=2323.68..2448.69 rows=50005 width=12) (actual time=8.852..8.853 rows=20 loops=1)
+        Sort Key: starts_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=368
+        ->  Seq Scan on lessons  (cost=0.00..993.06 rows=50005 width=12) (actual time=0.006..4.000 rows=50002 loops=1)
+              Filter: (teacher_id = 1)
+              Rows Removed by Filter: 3
+              Buffers: shared hit=368
+Planning:
+  Buffers: shared hit=60
+Planning Time: 0.228 ms
+Execution Time: 8.867 ms
