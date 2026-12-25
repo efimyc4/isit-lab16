@@ -1,0 +1,23 @@
+{
+  "id": 7,
+  "occurred_at": "2026-12-24 14:44:11.369545+03",
+  "type": "attendance_updated",
+  "category": "data",
+  "user_id": 3,
+  "user_name": "Дмитрий Новиков",
+  "entity_type": "attendance",
+  "entity_id": 2,
+  "description": "Изменил отметку",
+  "details": {
+    "lesson_id": 2,
+    "new_status": "late",
+    "old_status": "present",
+    "student_id": 2,
+    "changed_fields": [
+      "status",
+      "note"
+    ]
+  },
+  "ip": "127.0.0.1",
+  "request_id": "1cd5f64449979f4f"
+}

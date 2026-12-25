@@ -1,0 +1,1 @@
+[Thu Dec 24 14:38:06 2026] 127.0.0.1:54413 [200]: GET /api/attendance - Allowed memory size of 805306368 bytes exhausted (tried to allocate 155193344 bytes)
